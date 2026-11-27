@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>We've moved to surveyxdigital.com · SurveyX Digital</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://www.surveyxdigital.com/">
-<meta http-equiv="refresh" content="6; url=https://www.surveyxdigital.com/?from=exceltokml">
+<link rel="canonical" id="canonical" href="https://www.surveyxdigital.com/">
+<noscript><meta http-equiv="refresh" content="8; url=https://www.surveyxdigital.com/?from=exceltokml"></noscript>
 <style>
   :root { --navy:#071a44; --gold:#ffd21f; --ink:#0c1730; --muted:#55607a; --bg:#f5f7fb; --card:#fff; --line:#dde3ee }
   @media (prefers-color-scheme: dark) { :root { --ink:#e8edf7; --muted:#9aa6c0; --bg:#0a1122; --card:#111b33; --line:#24304d } }
@@ -25,6 +25,7 @@
   a.go:hover { filter:brightness(1.15) }
   a.go:focus-visible { outline:3px solid var(--gold); outline-offset:2px }
   small { display:block; margin-top:16px; color:var(--muted); font-size:13px }
+  .where { margin-top:4px; font-size:14px; word-break:break-all }
 </style>
 </head>
 <body>
@@ -38,9 +39,28 @@
        Traverse &amp; Level, Slope Calculator, Auto Drafting, Project Folder Manager and RoadPro) and the
        <b>same account</b>: sign in as before.</p>
     <p>Programs you have installed keep working and keep updating.</p>
-    <a class="go" href="https://www.surveyxdigital.com/?from=exceltokml">Go to surveyxdigital.com</a>
-    <small>Taking you there in a few seconds…</small>
+    <p class="where">This page is now at<br><b id="target-text">www.surveyxdigital.com</b></p>
+    <a class="go" id="go" href="https://www.surveyxdigital.com/?from=exceltokml">Go there now</a>
+    <small id="count" aria-live="polite">Taking you there in 6 seconds…</small>
   </section>
 </main>
+<script>
+  // the same page on the new site: exceltokml.com/download → www.surveyxdigital.com/download
+  (function () {
+    var path = location.pathname === "/moved" || location.pathname === "/moved.html" ? "/" : location.pathname;
+    var q = new URLSearchParams(location.search);
+    q.set("from", "exceltokml");
+    var target = "https://www.surveyxdigital.com" + path + "?" + q.toString() + location.hash;
+    document.getElementById("canonical").href = "https://www.surveyxdigital.com" + path;
+    document.getElementById("go").href = target;
+    document.getElementById("target-text").textContent = "www.surveyxdigital.com" + (path === "/" ? "" : path);
+    var left = 6, el = document.getElementById("count");
+    var t = setInterval(function () {
+      left -= 1;
+      if (left <= 0) { clearInterval(t); location.replace(target); return; }
+      el.textContent = "Taking you there in " + left + " second" + (left === 1 ? "" : "s") + "…";
+    }, 1000);
+  })();
+</script>
 </body>
 </html>

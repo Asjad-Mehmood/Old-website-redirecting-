@@ -2,26 +2,61 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://www.surveyxdigital.com/api/:path*"
+    },
+    {
+      "source": "/app",
+      "destination": "https://www.surveyxdigital.com/app"
+    },
+    {
+      "source": "/app/:path*",
+      "destination": "https://www.surveyxdigital.com/app/:path*"
+    },
+    {
+      "source": "/traverse/app",
+      "destination": "https://www.surveyxdigital.com/traverse/app"
+    },
+    {
+      "source": "/traverse/app/:path*",
+      "destination": "https://www.surveyxdigital.com/traverse/app/:path*"
+    },
+    {
+      "source": "/slope-calculation/app",
+      "destination": "https://www.surveyxdigital.com/slope-calculation/app"
+    },
+    {
+      "source": "/slope-calculation/app/:path*",
+      "destination": "https://www.surveyxdigital.com/slope-calculation/app/:path*"
+    },
+    {
+      "source": "/_next/:path*",
+      "destination": "https://www.surveyxdigital.com/_next/:path*"
+    },
+    {
+      "source": "/assets/:path*",
+      "destination": "https://www.surveyxdigital.com/assets/:path*"
+    },
+    {
+      "source": "/toolkit-selects.js",
+      "destination": "https://www.surveyxdigital.com/toolkit-selects.js"
+    },
     {
       "source": "/((?!api/|api$|app$|app/|traverse/app|slope-calculation/app|_next/|assets/|toolkit-selects\\.js$|moved$|moved\\.html$).*)",
-      "destination": "https://www.surveyxdigital.com/$1?from=exceltokml",
-      "permanent": true
+      "destination": "/moved"
     }
   ],
-  "rewrites": [
-    { "source": "/api/:path*", "destination": "https://www.surveyxdigital.com/api/:path*" },
-    { "source": "/app", "destination": "https://www.surveyxdigital.com/app" },
-    { "source": "/app/:path*", "destination": "https://www.surveyxdigital.com/app/:path*" },
-    { "source": "/traverse/app", "destination": "https://www.surveyxdigital.com/traverse/app" },
-    { "source": "/traverse/app/:path*", "destination": "https://www.surveyxdigital.com/traverse/app/:path*" },
-    { "source": "/slope-calculation/app", "destination": "https://www.surveyxdigital.com/slope-calculation/app" },
-    { "source": "/slope-calculation/app/:path*", "destination": "https://www.surveyxdigital.com/slope-calculation/app/:path*" },
-    { "source": "/_next/:path*", "destination": "https://www.surveyxdigital.com/_next/:path*" },
-    { "source": "/assets/:path*", "destination": "https://www.surveyxdigital.com/assets/:path*" },
-    { "source": "/toolkit-selects.js", "destination": "https://www.surveyxdigital.com/toolkit-selects.js" }
-  ],
   "headers": [
-    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
   ]
 }
