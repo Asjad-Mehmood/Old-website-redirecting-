@@ -2,6 +2,13 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/((?!api/|api$|app$|app/|traverse/app|slope-calculation/app|_next/|assets/|toolkit-selects\\.js$).*)",
+      "destination": "https://www.surveyxdigital.com/$1",
+      "statusCode": 301
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/:path*",
@@ -42,15 +49,11 @@
     {
       "source": "/toolkit-selects.js",
       "destination": "https://www.surveyxdigital.com/toolkit-selects.js"
-    },
-    {
-      "source": "/((?!api/|api$|app$|app/|traverse/app|slope-calculation/app|_next/|assets/|toolkit-selects\\.js$|moved$|moved\\.html$).*)",
-      "destination": "/moved"
     }
   ],
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/(api|app|traverse/app|slope-calculation/app)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
